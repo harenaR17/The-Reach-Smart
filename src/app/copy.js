@@ -439,6 +439,15 @@ export const copy = {
       tagline: "AI автоматизации за SaaS и e-commerce бизнеси, които освобождават времето на екипа и превръщат повтаряемите процеси в измерими системи.",
       copyright: "© 2026 The Reach Smart. Всички права запазени.",
       privacyPolicyLink: "Политика за поверителност",
+      cookieSettings: "Настройки за бисквитки",
+    },
+    cookieBanner: {
+      label: "Съгласие за бисквитки",
+      message:
+        "С Ваше съгласие използваме бисквитки на Google Analytics, за да измерваме посещаемостта на сайта. Можете да промените избора си по всяко време от долната част на страницата.",
+      learnMore: "Политика за поверителност",
+      accept: "Приемам",
+      decline: "Отказвам",
     },
     privacyPolicy: {
       title: "Политика за поверителност",
@@ -1033,6 +1042,15 @@ export const copy = {
       tagline: "AI automations for SaaS and e-commerce businesses that give team time back and turn repetitive processes into measurable systems.",
       copyright: "© 2026 The Reach Smart. All rights reserved.",
       privacyPolicyLink: "Privacy Policy",
+      cookieSettings: "Cookie settings",
+    },
+    cookieBanner: {
+      label: "Cookie consent",
+      message:
+        "With your consent, we use Google Analytics cookies to measure our site's audience. You can change your choice at any time from the footer.",
+      learnMore: "Privacy Policy",
+      accept: "Accept",
+      decline: "Decline",
     },
     privacyPolicy: {
       title: "Privacy Policy",
@@ -1569,6 +1587,15 @@ export const copy = {
       tagline: "Des automatisations IA pour le SaaS et l'e-commerce qui redonnent du temps à votre équipe et transforment les processus répétitifs en systèmes mesurables.",
       copyright: "© 2026 The Reach Smart. Tous droits réservés.",
       privacyPolicyLink: "Politique de confidentialité",
+      cookieSettings: "Gérer les cookies",
+    },
+    cookieBanner: {
+      label: "Consentement aux cookies",
+      message:
+        "Avec votre accord, nous utilisons des cookies Google Analytics pour mesurer l'audience du site. Vous pouvez modifier votre choix à tout moment depuis le pied de page.",
+      learnMore: "Politique de confidentialité",
+      accept: "Accepter",
+      decline: "Refuser",
     },
     privacyPolicy: {
       title: "Politique de confidentialité",

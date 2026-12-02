@@ -1,6 +1,6 @@
 import { Space_Grotesk, Inter, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
+import { consentHeadScript } from "@/lib/consent";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -127,17 +127,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable}`}>
+    // data-consent (and lang) are set on <html> by scripts before hydration
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head suppressHydrationWarning>
-        {/* Cookie Consent — default denied state, must run before GTM */}
+        {/* Cookie consent: Consent Mode defaults + stored choice. Must run before GTM.
+            The banner itself is src/components/CookieBanner.js (first-party, no CMP). */}
         <script
-          data-cookieconsent="ignore"
+          id="consent-init"
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{ad_personalization:"denied",ad_storage:"denied",ad_user_data:"denied",analytics_storage:"denied",functionality_storage:"denied",personalization_storage:"denied",security_storage:"granted",wait_for_update:500});gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",false);`,
-          }}
+          dangerouslySetInnerHTML={{ __html: consentHeadScript }}
         />
-        {/* End Cookie Consent — Cookiebot loaded via GTM */}
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
@@ -164,18 +163,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {children}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-9RXBGT3LLL"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-9RXBGT3LLL');
-          `}
-        </Script>
       </body>
     </html>
   );

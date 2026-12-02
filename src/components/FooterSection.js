@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { openCookieSettings } from "@/lib/consent";
 
 export default function FooterSection({ activeCopy, onCtaClick, setPrivacyModalOpen, lang }) {
   return (
@@ -66,6 +67,14 @@ export default function FooterSection({ activeCopy, onCtaClick, setPrivacyModalO
               style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--text-tertiary)", fontSize: "0.75rem" }}
             >
               {activeCopy.footer.privacyPolicyLink || "Privacy Policy"}
+            </button>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="focus-ring"
+              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--text-tertiary)", fontSize: "0.75rem" }}
+            >
+              {activeCopy.footer.cookieSettings}
             </button>
           </div>
         </div>

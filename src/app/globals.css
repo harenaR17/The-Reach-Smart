@@ -2168,3 +2168,82 @@ h1, h2, h3, h4, h5, h6 {
 
 /* 7. Remove global scroll-behavior smooth - breaks iOS momentum */
 html { scroll-behavior: auto; }
+
+/* ==========================================================================
+   COOKIE BANNER (first-party, see src/lib/consent.js)
+   Hidden unless the inline <head> script set html[data-consent="unset"],
+   so it renders at first paint with the page and never flashes for
+   visitors who already answered. z-index 98: above the sticky CTA bar (95),
+   below the mobile drawer (99), the nav (100) and the modals (1000).
+   ========================================================================== */
+.cookie-banner {
+  display: none;
+  position: fixed;
+  z-index: 98;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  background: rgba(14, 17, 48, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(58, 91, 255, 0.08);
+  color: var(--text-primary);
+}
+
+html[data-consent="unset"] .cookie-banner {
+  display: flex;
+}
+
+.cookie-banner:focus {
+  outline: none;
+}
+
+.cookie-banner:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.cookie-banner__text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.cookie-banner__link {
+  display: inline;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Same style for both choices: refusing must be as easy as accepting */
+.cookie-banner__btn.btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 769px) {
+  .cookie-banner {
+    left: 24px;
+    right: auto;
+    bottom: 24px;
+    width: min(440px, calc(100% - 48px));
+  }
+}

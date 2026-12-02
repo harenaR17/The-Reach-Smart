@@ -19,6 +19,7 @@ import ContactFormModal from "../components/ContactFormModal";
 import PrivacyPolicyModal from "../components/PrivacyPolicyModal";
 import FooterSection from "../components/FooterSection";
 import StickyCtaBar from "../components/StickyCtaBar";
+import CookieBanner from "../components/CookieBanner";
 
 // ─── Analytics helpers ───────────────────────────────────────────
 function pushEvent(eventName, params = {}) {
@@ -281,6 +282,12 @@ export default function MainPage({ initialLang = "en" }) {
         activeCopy={activeCopy}
         onCtaClick={trackCta}
         modalOpen={modalOpen}
+      />
+
+      {/* Cookie consent banner — visibility driven by html[data-consent] (see src/lib/consent.js) */}
+      <CookieBanner
+        activeCopy={activeCopy}
+        onPrivacyClick={() => setPrivacyModalOpen(true)}
       />
     </>
   );
