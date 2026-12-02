@@ -82,7 +82,7 @@ function ServiceCard({ item, onViewCaseStudy, onOpenDiagnostic, lang, activeTab 
             display: "inline-flex",
             alignItems: "center",
             fontSize: "0.8125rem",
-            color: "var(--brand-primary)",
+            color: "var(--brand-primary-text)",
             fontWeight: "600",
             background: "transparent",
             border: "none",
@@ -200,7 +200,7 @@ export default function ServicesSection({ activeCopy, addToRefs, onCtaClick, lan
               <h3 style={{ fontSize: "1.4rem", color: "var(--text-primary)", marginTop: "0.25rem" }}>
                 {s.custom.headline}
               </h3>
-              <p style={{ color: "var(--brand-primary)", fontWeight: "600", marginTop: "0.5rem", fontSize: "1.05rem" }}>
+              <p style={{ color: "var(--brand-primary-text)", fontWeight: "600", marginTop: "0.5rem", fontSize: "1.05rem" }}>
                 {s.custom.subheadline}
               </p>
               <p style={{ color: "var(--text-secondary)", marginTop: "0.75rem", fontSize: "0.95rem", lineHeight: "1.6" }}>

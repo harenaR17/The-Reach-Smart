@@ -1,6 +1,7 @@
 :root {
   /* Brand Colors (from Logo) */
   --brand-primary: #3A5BFF;      /* Royal blue */
+  --brand-primary-text: #6F8BFF; /* Royal blue for text: #3A5BFF is only 3.4-4:1 on the dark backgrounds */
   --brand-secondary: #6E3AFF;    /* Vivid violet */
   --brand-deep: #2D0B7A;         /* Deep purple */
   --brand-glow: rgba(58, 91, 255, 0.18);
@@ -15,7 +16,7 @@
   /* Text Colors */
   --text-primary: #F0F0F2;       /* Near-white */
   --text-secondary: #A0A4C0;     /* Muted blue-grey */
-  --text-tertiary: #5D6088;      /* Darker grey */
+  --text-tertiary: #8287AE;       /* Darker grey, >= 4.9:1 on every background (WCAG AA) */
 
   /* Borders */
   --border-subtle: #1A1E45;
@@ -142,7 +143,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   margin-bottom: 1rem;
   display: block;
   text-align: center;
@@ -764,7 +765,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .card-icon-svg {
@@ -809,7 +810,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   gap: 8px;
   font-size: 0.8125rem;
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: 600;
 }
 
@@ -1075,7 +1076,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .trust-icon {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -1188,7 +1189,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .faq-trigger:hover {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .faq-trigger svg {
@@ -1198,7 +1199,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .faq-trigger.active svg {
   transform: rotate(180deg);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .faq-content {
@@ -1951,7 +1952,11 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 .orbit-scene-2-stage .card .icon-box svg { width: 19px; height: 19px; }
-.orbit-scene-2-stage .card h3 {
+/* Card labels in the hero illustration: styled like headings but not real headings,
+   which would put five h3s before the first h2 and break the outline. */
+.orbit-scene-2-stage .card .orbit-card-title {
+  font-family: var(--font-space-grotesk), sans-serif;
+  line-height: 1.1;
   margin: 0 0 4px;
   font-size: 15.5px;
   font-weight: 600;

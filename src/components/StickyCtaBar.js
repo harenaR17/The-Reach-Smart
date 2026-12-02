@@ -19,6 +19,8 @@ export default function StickyCtaBar({ activeCopy, onCtaClick, modalOpen }) {
     <div
       className={`sticky-cta-bar${show ? " sticky-cta-bar--visible" : ""}`}
       aria-hidden={!show}
+      /* inert: while hidden, its button must not be reachable with Tab either */
+      inert={!show}
     >
       <p className="sticky-cta-bar__copy">
         {activeCopy?.hero?.microcopy || "Free 30-min diagnostic. No commitment."}

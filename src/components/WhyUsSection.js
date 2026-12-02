@@ -25,7 +25,7 @@ export default function WhyUsSection({ activeCopy, addToRefs }) {
                   <CheckIcon style={{ width: "22px", height: "22px" }} />
                 </div>
                 <div>
-                  <h4 className="trust-title">{pillar.title}</h4>
+                  <h3 className="trust-title">{pillar.title}</h3>
                   <p className="trust-desc">{pillar.desc}</p>
                 </div>
               </div>

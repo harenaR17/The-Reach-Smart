@@ -1,4 +1,5 @@
 import { Space_Grotesk, Inter, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
 import { consentHeadScript } from "@/lib/consent";
 import "./globals.css";
@@ -137,17 +138,6 @@ export default function RootLayout({ children }) {
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: consentHeadScript }}
         />
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KNT2N4BD');`,
-          }}
-        />
-        {/* End Google Tag Manager */}
         <meta name="msvalidate.01" content="AA8D33CCC431B0217ECB68433913B5D8" />
         <JsonLd />
       </head>
@@ -163,6 +153,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {children}
+        {/* Google Tag Manager: analytics only, so it loads once the page has finished
+            loading instead of competing with first paint. Consent defaults are already set
+            by consent-init in <head>, and dataLayer events queue up until it arrives. */}
+        <Script id="google-tag-manager" strategy="lazyOnload">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KNT2N4BD');`}
+        </Script>
       </body>
     </html>
   );

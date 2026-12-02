@@ -11,14 +11,14 @@ export default function FooterSection({ activeCopy, onCtaClick, setPrivacyModalO
           <div style={{ maxWidth: "360px" }}>
             <a href="#" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "1rem" }} className="focus-ring">
               <Image
-                src="/logo.png"
+                src="/logo-128.webp"
                 alt="The Reach Smart Logo"
                 width={32}
                 height={32}
                 style={{ borderRadius: "50%" }}
               />
               <span style={{ fontSize: "1.125rem", fontWeight: "900", fontFamily: "var(--font-space-grotesk)", letterSpacing: "-0.03em" }}>
-                THE REACH<span style={{ color: "var(--brand-primary)" }}>SMART</span>
+                THE REACH<span style={{ color: "var(--brand-primary-text)" }}>SMART</span>
               </span>
             </a>
             <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: "1.6" }}>
@@ -28,9 +28,9 @@ export default function FooterSection({ activeCopy, onCtaClick, setPrivacyModalO
 
           <div style={{ display: "flex", gap: "4rem", flexWrap: "wrap" }} className="footer-links-group">
             <div>
-              <h4 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "1rem" }}>
+              <h3 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "1rem" }}>
                 {lang === "bg" ? "Навигация" : lang === "fr" ? "Navigation" : "Navigation"}
-              </h4>
+              </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.875rem" }}>
                 <a href="#services" className="focus-ring" style={{ color: "var(--text-secondary)" }}>{activeCopy.nav.services}</a>
                 <a href="#process" className="focus-ring" style={{ color: "var(--text-secondary)" }}>{activeCopy.nav.howItWorks}</a>
@@ -41,11 +41,11 @@ export default function FooterSection({ activeCopy, onCtaClick, setPrivacyModalO
             </div>
 
             <div>
-              <h4 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "1rem" }}>
+              <h3 style={{ fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "1rem" }}>
                 {lang === "bg" ? "Контакт" : lang === "fr" ? "Contact" : "Contact"}
-              </h4>
+              </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.875rem", color: "var(--text-secondary)" }}>
-                <button onClick={() => onCtaClick()} className="focus-ring" style={{ textAlign: "left", color: "var(--brand-primary)", fontWeight: "600", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+                <button onClick={() => onCtaClick()} className="focus-ring" style={{ textAlign: "left", color: "var(--brand-primary-text)", fontWeight: "600", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
                   {activeCopy.nav.cta}
                 </button>
                 <p>Silistra, Bulgaria</p>

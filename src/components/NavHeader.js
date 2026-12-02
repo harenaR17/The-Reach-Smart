@@ -19,7 +19,7 @@ export default function NavHeader({
           {/* Logo */}
           <a href="#" className="nav-logo focus-ring">
             <Image
-              src="/logo.png"
+              src="/logo-128.webp"
               alt="Reach Smart Logo"
               width={36}
               height={36}
@@ -27,7 +27,7 @@ export default function NavHeader({
               priority
             />
             <span className="nav-brand-text">
-              REACH<span style={{ color: "var(--brand-primary)" }}>SMART</span>
+              REACH<span style={{ color: "var(--brand-primary-text)" }}>SMART</span>
             </span>
           </a>
 

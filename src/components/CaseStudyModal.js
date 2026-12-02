@@ -29,7 +29,7 @@ export default function CaseStudyModal({ isOpen, onClose, caseStudy, lang }) {
 
           {/* Problem */}
           <div>
-            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary)", marginBottom: "0.35rem" }}>
+            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary-text)", marginBottom: "0.35rem" }}>
               {lang === "bg" ? "Предизвикателството" : "The Challenge"}
             </h4>
             <p style={{ fontSize: "0.9375rem", color: "var(--text-secondary)", lineHeight: "1.5" }}>
@@ -39,7 +39,7 @@ export default function CaseStudyModal({ isOpen, onClose, caseStudy, lang }) {
 
           {/* Solution */}
           <div>
-            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary)", marginBottom: "0.35rem" }}>
+            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary-text)", marginBottom: "0.35rem" }}>
               {lang === "bg" ? "Решението" : "The Solution"}
             </h4>
             <p style={{ fontSize: "0.9375rem", color: "var(--text-secondary)", lineHeight: "1.5" }}>
@@ -49,7 +49,7 @@ export default function CaseStudyModal({ isOpen, onClose, caseStudy, lang }) {
 
           {/* Results list */}
           <div>
-            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary)", marginBottom: "0.6rem" }}>
+            <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary-text)", marginBottom: "0.6rem" }}>
               {lang === "bg" ? "Типични резултати" : "Typical Outcomes"}
             </h4>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>

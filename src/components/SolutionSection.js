@@ -11,7 +11,7 @@ export default function SolutionSection({ activeCopy, addToRefs }) {
           <span className="eyebrow">{s.eyebrow}</span>
           <h2 className="section-h2">{s.headline}</h2>
           {s.subheadline && (
-            <p className="body-lg" style={{ marginTop: "0.75rem", color: "var(--brand-primary)", fontWeight: "600" }}>
+            <p className="body-lg" style={{ marginTop: "0.75rem", color: "var(--brand-primary-text)", fontWeight: "600" }}>
               {s.subheadline}
             </p>
           )}
@@ -30,7 +30,7 @@ export default function SolutionSection({ activeCopy, addToRefs }) {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.75rem", marginTop: "1rem" }}>
                   {s.questions.map((q, i) => (
                     <div key={i} style={{ padding: "0.85rem", background: "rgba(110, 58, 255, 0.05)", borderRadius: "8px", border: "1px solid rgba(110, 58, 255, 0.15)", fontSize: "0.9rem", color: "var(--text-secondary)" }}>
-                      <span style={{ color: "var(--brand-primary)", fontWeight: "bold", marginRight: "0.4rem" }}>?</span>
+                      <span style={{ color: "var(--brand-primary-text)", fontWeight: "bold", marginRight: "0.4rem" }}>?</span>
                       {q}
                     </div>
                   ))}

@@ -54,7 +54,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose, activeCopy }) {
             {policy.title}
           </h2>
           <p style={{ fontSize: "0.85rem", color: "var(--text-tertiary)", margin: 0 }}>
-            <strong style={{ color: "var(--brand-primary)" }}>{policy.lastUpdatedLabel}</strong> {policy.lastUpdatedDate}
+            <strong style={{ color: "var(--brand-primary-text)" }}>{policy.lastUpdatedLabel}</strong> {policy.lastUpdatedDate}
           </p>
         </div>
 

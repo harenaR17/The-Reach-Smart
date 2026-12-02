@@ -1,5 +1,11 @@
 import { notFound } from "next/navigation";
 import MainPage from "../MainPage";
+import bg from "../copy/bg";
+import en from "../copy/en";
+import fr from "../copy/fr";
+
+// Server-only: just the requested language is serialized to the client.
+const copyByLang = { bg, en, fr };
 
 const supportedLangs = ["bg", "en", "fr"];
 
@@ -85,5 +91,5 @@ export default async function LanguagePage({ params }) {
     notFound();
   }
 
-  return <MainPage initialLang={lang} />;
+  return <MainPage initialLang={lang} initialCopy={copyByLang[lang]} />;
 }

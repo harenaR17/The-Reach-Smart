@@ -88,8 +88,8 @@ export default function OrbitScene2({ lang = "bg" }) {
 
             {/* Logo image */}
             <image
-              href="https://mrq02oy9yi.ufs.sh/f/MjT0Ey7Y1AFNhoy6fH3FlD2JrvZNO0sSxTX8m1ofitkCjbp4"
-              xlinkHref="https://mrq02oy9yi.ufs.sh/f/MjT0Ey7Y1AFNhoy6fH3FlD2JrvZNO0sSxTX8m1ofitkCjbp4"
+              href="/logo-320.webp"
+              xlinkHref="/logo-320.webp"
               x="70"
               y="60"
               width="100"
@@ -110,7 +110,7 @@ export default function OrbitScene2({ lang = "bg" }) {
               <circle cx="15.5" cy="11.5" r="1" fill="#0c1a12" stroke="none" />
             </svg>
           </div>
-          <h3>AI Support</h3>
+          <div className="orbit-card-title">AI Support</div>
           <p>{t[0]}</p>
         </div>
 
@@ -124,7 +124,7 @@ export default function OrbitScene2({ lang = "bg" }) {
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           </div>
-          <h3>Lead Finder</h3>
+          <div className="orbit-card-title">Lead Finder</div>
           <p>{t[1]}</p>
         </div>
 
@@ -136,7 +136,7 @@ export default function OrbitScene2({ lang = "bg" }) {
               <path d="M22 2 11 13" />
             </svg>
           </div>
-          <h3>Outreach</h3>
+          <div className="orbit-card-title">Outreach</div>
           <p>{t[2]}</p>
         </div>
 
@@ -148,7 +148,7 @@ export default function OrbitScene2({ lang = "bg" }) {
               <polygon points="10 8 16 12 10 16 10 8" fill="#0c1a12" />
             </svg>
           </div>
-          <h3>UGC Content</h3>
+          <div className="orbit-card-title">UGC Content</div>
           <p>{t[3]}</p>
         </div>
 
@@ -161,7 +161,7 @@ export default function OrbitScene2({ lang = "bg" }) {
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
           </div>
-          <h3>Post-Purchase</h3>
+          <div className="orbit-card-title">Post-Purchase</div>
           <p>{t[4]}</p>
         </div>
 

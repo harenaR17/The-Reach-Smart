@@ -16,7 +16,7 @@ export default function DiagnosticSection({ activeCopy, onCtaClick, addToRefs })
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               <h2 className="section-h2" style={{ marginBottom: "0.75rem" }}>{headline}</h2>
               {subheadline && (
-                <p style={{ fontSize: "1.125rem", color: "var(--brand-primary)", fontWeight: "600" }}>
+                <p style={{ fontSize: "1.125rem", color: "var(--brand-primary-text)", fontWeight: "600" }}>
                   {subheadline}
                 </p>
               )}

@@ -53,7 +53,7 @@ export default function ProofSection({ activeCopy, addToRefs, lang }) {
                   {activeCopy.proof.featuredCase.eyebrow || (lang === "bg" ? "КАЗУС" : lang === "fr" ? "ÉTUDE DE CAS" : "CASE STUDY")}
                 </span>
                 {activeCopy.proof.featuredCase.subheadline && (
-                  <p style={{ fontSize: "0.875rem", color: "var(--brand-primary)", fontWeight: "600", marginBottom: "0.75rem" }}>
+                  <p style={{ fontSize: "0.875rem", color: "var(--brand-primary-text)", fontWeight: "600", marginBottom: "0.75rem" }}>
                     {activeCopy.proof.featuredCase.subheadline}
                   </p>
                 )}
@@ -77,7 +77,7 @@ export default function ProofSection({ activeCopy, addToRefs, lang }) {
               </div>
               <div className="featured-case-results" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                 <div>
-                  <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary)", marginBottom: "0.875rem" }}>
+                  <h4 style={{ fontSize: "0.75rem", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--brand-primary-text)", marginBottom: "0.875rem" }}>
                     {lang === "bg" ? "Резултати" : lang === "fr" ? "Résultats mensuels" : "Outcomes"}
                   </h4>
                   <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>

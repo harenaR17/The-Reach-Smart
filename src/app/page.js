@@ -1,4 +1,5 @@
 import MainPage from "./MainPage";
+import en from "./copy/en";
 
 export const metadata = {
   title: "AI Automation Agency for SaaS & E-commerce | The Reach Smart",
@@ -36,5 +37,5 @@ export const metadata = {
 };
 
 export default function Home() {
-  return <MainPage initialLang="en" />;
+  return <MainPage initialLang="en" initialCopy={en} />;
 }

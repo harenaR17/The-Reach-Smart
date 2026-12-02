@@ -88,7 +88,7 @@ export default function ProblemSection({ activeCopy, addToRefs }) {
               )}
               {p.option2 && (
                 <div style={{ padding: "1rem", background: "rgba(110, 58, 255, 0.08)", borderRadius: "8px", border: "1px solid var(--brand-primary)" }}>
-                  <span style={{ fontSize: "0.8rem", textTransform: "uppercase", color: "var(--brand-primary)", fontWeight: "600", letterSpacing: "0.05em" }}>Option B (Smart Way)</span>
+                  <span style={{ fontSize: "0.8rem", textTransform: "uppercase", color: "var(--brand-primary-text)", fontWeight: "600", letterSpacing: "0.05em" }}>Option B (Smart Way)</span>
                   <p style={{ marginTop: "0.4rem", fontSize: "0.95rem", color: "var(--text-primary)", fontWeight: "500" }}>{p.option2}</p>
                 </div>
               )}

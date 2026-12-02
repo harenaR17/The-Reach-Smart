@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { copy } from "./copy";
 
 // Component Imports
 import NavHeader from "../components/NavHeader";
@@ -21,6 +20,15 @@ import FooterSection from "../components/FooterSection";
 import StickyCtaBar from "../components/StickyCtaBar";
 import CookieBanner from "../components/CookieBanner";
 
+// Copy is split per language (./copy/*.js). The server passes the current language's copy
+// as `initialCopy`; the others are fetched only if the visitor switches language, so each
+// visitor downloads one language instead of all three.
+const copyLoaders = {
+  bg: () => import("./copy/bg"),
+  en: () => import("./copy/en"),
+  fr: () => import("./copy/fr"),
+};
+
 // ─── Analytics helpers ───────────────────────────────────────────
 function pushEvent(eventName, params = {}) {
   if (typeof window !== "undefined") {
@@ -29,9 +37,10 @@ function pushEvent(eventName, params = {}) {
   }
 }
 
-export default function MainPage({ initialLang = "en" }) {
+export default function MainPage({ initialLang = "en", initialCopy }) {
   // Shared States
   const [lang, setLang] = useState(initialLang);
+  const [copies, setCopies] = useState({ [initialLang]: initialCopy });
   const [isScrolled, setIsScrolled] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
@@ -71,7 +80,11 @@ export default function MainPage({ initialLang = "en" }) {
   }, [initialLang]);
 
   // Language switcher with URL subpath support
-  const handleLangChange = (newLang) => {
+  const handleLangChange = async (newLang) => {
+    if (!copies[newLang]) {
+      const loaded = (await copyLoaders[newLang]()).default;
+      setCopies((prev) => ({ ...prev, [newLang]: loaded }));
+    }
     setLang(newLang);
     localStorage.setItem("reach-smart-lang", newLang);
     document.documentElement.setAttribute("lang", newLang);
@@ -175,7 +188,7 @@ export default function MainPage({ initialLang = "en" }) {
     return () => clearTimeout(timer);
   }, []);
 
-  const activeCopy = copy[lang] || copy.bg;
+  const activeCopy = copies[lang] || initialCopy;
 
   return (
     <>

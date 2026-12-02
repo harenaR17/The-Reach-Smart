@@ -112,8 +112,8 @@ export default function OrbitScene2({ lang = "bg" }) {
               <circle cx="120" cy="102" r="32" fill="#1a1530" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
               <image
                 className="logo-fade"
-                href="https://mrq02oy9yi.ufs.sh/f/MjT0Ey7Y1AFNhoy6fH3FlD2JrvZNO0sSxTX8m1ofitkCjbp4"
-                xlinkHref="https://mrq02oy9yi.ufs.sh/f/MjT0Ey7Y1AFNhoy6fH3FlD2JrvZNO0sSxTX8m1ofitkCjbp4"
+                href="/logo-320.webp"
+                xlinkHref="/logo-320.webp"
                 x="88"
                 y="70"
                 width="64"

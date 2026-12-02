@@ -52,7 +52,7 @@ function TimelineStep({
                     background: "rgba(110, 58, 255, 0.1)",
                     border: "1px solid rgba(110, 58, 255, 0.25)",
                     borderRadius: "12px",
-                    color: "var(--brand-primary)",
+                    color: "var(--brand-primary-text)",
                     fontWeight: "500",
                   }}
                 >
